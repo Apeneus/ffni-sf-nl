@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/config.local.json
+test-results/

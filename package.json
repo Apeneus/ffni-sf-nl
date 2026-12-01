@@ -1,0 +1,9 @@
+{
+  "name": "ffni-sf-nl",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nederlandse FFNI-SF-vragenlijst met automatische, lokale scoring.",
+  "scripts": { "test": "node --test", "dev": "node scripts/serve.mjs" },
+  "engines": { "node": ">=22" }
+}

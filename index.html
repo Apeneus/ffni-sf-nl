@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vul de Nederlandse FFNI-SF in en bekijk je beschrijvende scores. Automatische scoring, zonder je antwoorden te versturen.">
+  <meta name="color-scheme" content="light">
+  <title>FFNI-SF-NL · Vragenlijst en automatische scoring</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="FFNI-SF-NL, beginpagina">FFNI<span>-SF-NL</span></a>
+      <a class="quiet-link" href="#about">Uitleg en bronnen</a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="intro" class="screen intro-screen" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <h1 id="intro-title">Hoe herkenbaar zijn deze uitspraken voor jou?</h1>
+        <p class="lead">De FFNI-SF-NL brengt verschillende narcistische persoonlijkheidstrekken in kaart. Je beantwoordt 60 uitspraken en ziet daarna je scores.</p>
+        <p class="intro-instruction">Kies bij iedere uitspraak wat het beste bij je past. Antwoord zo eerlijk mogelijk. Er zijn geen goede of foute antwoorden.</p>
+        <div class="start-row">
+          <button id="start" class="button primary" type="button">Begin de vragenlijst</button>
+          <span class="duration">Ongeveer 3 tot 5 minuten</span>
+        </div>
+      </div>
+      <aside class="intro-aside" aria-labelledby="before-title">
+        <h2 id="before-title">Voordat je begint</h2>
+        <div class="aside-part"><h3>Een profiel van je antwoorden</h3><p>Je krijgt scores voor verschillende trekken. De uitslag stelt geen diagnose. Voor deze versie zijn nog geen Nederlandse normen of afkappunten beschikbaar.</p></div>
+        <div class="aside-part"><h3>Je antwoorden blijven bij jou</h3><p>Je vult geen naam of e-mailadres in. Antwoorden worden in deze browsertab berekend, niet opgeslagen of verstuurd. Bij vernieuwen of sluiten verdwijnen ze.</p></div>
+        <div class="aside-part"><h3>Voor volwassenen</h3><p>Deze Nederlandstalige vragenlijst is bedoeld voor mensen van 18 jaar en ouder. Je kunt op ieder moment stoppen.</p></div>
+      </aside>
+    </section>
+
+    <section id="questionnaire" class="screen form-screen" aria-labelledby="form-title" hidden>
+      <div class="form-heading">
+        <div><h1 id="form-title" tabindex="-1">Jouw antwoorden</h1><p id="step-label">Uitspraken 1 tot en met 5</p></div>
+        <div class="progress-summary"><span id="progress-label">0 van 60 beantwoord</span><progress id="progress" max="60" value="0">0 van 60</progress></div>
+      </div>
+      <p class="form-instruction">Kies per uitspraak één antwoord. Je kunt je antwoorden later nog aanpassen.</p>
+      <p id="form-error" class="error-message" role="alert" hidden></p>
+      <form id="response-form" novalidate>
+        <div id="questions"></div>
+        <div class="form-actions">
+          <button id="previous" class="button secondary" type="button">Vorige</button>
+          <span id="page-status" class="page-status" aria-live="polite"></span>
+          <button id="next" class="button primary" type="submit">Volgende uitspraken</button>
+        </div>
+      </form>
+      <p class="privacy-line">Alleen in deze browsertab. Je antwoorden worden niet verstuurd.</p>
+    </section>
+
+    <section id="results" class="screen result-screen" aria-labelledby="result-title" hidden>
+      <div class="result-heading"><div><h1 id="result-title" tabindex="-1">Jouw scores</h1><p class="lead">Je hebt alle 60 uitspraken beantwoord.</p></div><div class="result-actions"><button id="download" type="button" class="button primary">Download scores (CSV)</button><button id="print" type="button" class="button secondary">Afdrukken</button></div></div>
+      <div class="interpretation-note"><h2>Wat vertellen deze scores?</h2><p>Dit zijn beschrijvende scores op basis van je antwoorden. Ze geven geen diagnose en zijn geen vergelijking met andere mensen. Zonder Nederlandse normen of afkappunten kun je ze niet indelen als hoog, laag, normaal of afwijkend.</p></div>
+      <section class="score-section" aria-labelledby="factors-title"><h2 id="factors-title">Drie factoren</h2><p>Dezelfde antwoorden worden op drie manieren samengebracht. Een gemiddelde van 1 tot en met 5 maakt de schaal van de getallen gelijk; het is geen normscore.</p><div id="factor-scores" class="factor-scores"></div></section>
+      <section class="score-section" aria-labelledby="composites-title"><h2 id="composites-title">Twee vormen van narcisme</h2><p>Deze somscores combineren de vijftien schalen op een andere manier. Het zijn geen twee typen personen.</p><div id="composite-scores" class="composite-scores"></div></section>
+      <details class="result-details" id="facet-details"><summary>Bekijk de vijftien afzonderlijke schalen</summary><div class="table-scroll"><table><caption>Schaalscores op basis van vier uitspraken per schaal</caption><thead><tr><th scope="col">Schaal</th><th scope="col">Somscore</th><th scope="col">Mogelijk bereik</th><th scope="col">Gemiddelde</th></tr></thead><tbody id="facet-scores"></tbody></table></div></details>
+      <details class="result-details"><summary>Algemene score en uitleg van de berekening</summary><div class="details-copy"><p id="total-score"></p><p>De algemene score kan verschillen tussen grandioze en kwetsbare trekken verhullen. Bekijk daarom ook de afzonderlijke factoren en schalen.</p><p>Items 19, 27 en 38 worden eerst omgepoold: 1 wordt 5, 2 wordt 4, 3 blijft 3, 4 wordt 2 en 5 wordt 1. Daarna worden per schaal vier items opgeteld.</p><p>Alleen bij de factor neuroticisme wordt ook de schaal onverschilligheid omgekeerd. Voor grandioos narcisme en de algemene score gebeurt dat niet.</p><p>De CSV bevat de oorspronkelijke antwoorden, de gecodeerde itemwaarden, de vijftien schaalscores, de vijf somscores en de algemene score. Het bestand kan persoonlijke informatie over je antwoorden bevatten. Je bepaalt zelf waar je het bewaart of met wie je het deelt.</p></div></details>
+      <div class="finish-actions"><button id="edit" class="button secondary" type="button">Antwoorden aanpassen</button><button id="restart" class="text-button" type="button">Alle antwoorden wissen</button></div>
+      <p class="closing-copy">Wil je beter begrijpen wat je antwoorden voor jou betekenen? Je kunt je uitslag bespreken met een behandelaar.</p>
+    </section>
+
+    <details id="about" class="about-section">
+      <summary>Over de FFNI-SF-NL en je privacy</summary>
+      <div class="about-grid"><div><h2>De vragenlijst</h2><p>De Nederlandse Five-Factor Narcissism Inventory – Short Form bestaat uit 60 uitspraken over vijftien persoonlijkheidstrekken. Deze digitale uitwerking gebruikt de itemtekst en scoringsregels uit de Nederlandse vragenlijst.</p><p>De Nederlandse validatiestudie onderzocht 223 volwassenen. Dit is geen afzonderlijke validatie van deze website. Er worden geen diagnostische conclusies of normvergelijkingen gegenereerd.</p><p><a href="https://doi.org/10.1002/pmh.70090" target="_blank" rel="noopener noreferrer">Harmsen et al. (2026), Nederlandse validatiestudie</a><br><a href="https://doi.org/10.1037/pas0000100" target="_blank" rel="noopener noreferrer">Sherman et al. (2015), oorspronkelijke korte versie</a></p></div><div><h2>Wat gebeurt er met je antwoorden?</h2><p>Er zijn geen accounts, volgcookies of statistiekdiensten. Antwoorden en scores worden alleen berekend in het geheugen van deze browsertab. De website verstuurt ze niet naar een server. Er is geen automatische opslag op je apparaat.</p><p>Een gedownload bestand of afdruk bewaar je zelf. De hostingprovider kan bij het openen van de website technische bezoekgegevens verwerken, zoals je IP-adres. Dat staat los van je antwoorden.</p><p>De code en scoringsregels zijn beschikbaar bij de websitebeheerder. Berekening: FFNI-SF-NL, versie 1.0.0.</p></div></div>
+    </details>
+  </main>
+  <footer class="site-footer"><span>FFNI-SF-NL</span><span>Persoonlijkheidstrekken in kaart</span></footer>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Je antwoorden wissen?</h2><p>Je begint daarna met een lege vragenlijst. Download eerst je scores als je die wilt bewaren.</p><div class="dialog-actions"><button id="cancel-reset" class="button secondary" type="button">Terug</button><button id="confirm-reset" class="button primary" type="button">Antwoorden wissen</button></div></dialog>
+  <noscript><div class="noscript">Voor het invullen en berekenen is JavaScript nodig. Er worden geen antwoorden verstuurd. Schakel JavaScript in en vernieuw deze pagina.</div></noscript>
+</body>
+</html>
