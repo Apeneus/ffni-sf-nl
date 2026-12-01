@@ -10,7 +10,7 @@ const number = value => new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
 function showScreen(screen) {
-  ['questionnaire', 'results'].forEach(id => { $(id).hidden = id !== screen; });
+  ['intro', 'questionnaire', 'results'].forEach(id => { $(id).hidden = id !== screen; });
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -46,6 +46,7 @@ function openPage(nextPage) {
   $('step-label').focus({ preventScroll: true });
 }
 
+$('start').addEventListener('click', () => openPage(0));
 $('questions').addEventListener('change', event => {
   const input = event.target;
   if (!(input instanceof HTMLInputElement) || !input.matches('input[data-item]')) return;

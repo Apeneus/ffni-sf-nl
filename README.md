@@ -6,7 +6,7 @@ Een Nederlandstalige website voor volwassenen die de zestig FFNI-SF-NL-uitsprake
 
 ## Gebruik
 
-De website opent direct bij vraag 1. Je beantwoordt één uitspraak per scherm met vijf grote antwoordknoppen en navigeert met Vorige en Volgende. De opbouw begint bij mobiele schermen en werkt ook op desktop. Na alle zestig antwoorden verschijnen de scores, CSV-download en afdrukfunctie.
+De website opent met een korte beschrijving en de knop Start de vragenlijst. Daarna beantwoord je één uitspraak per scherm met vijf grote antwoordknoppen en navigeer je met Vorige en Volgende. De opbouw begint bij mobiele schermen en werkt ook op desktop. Na alle zestig antwoorden verschijnen de scores, CSV-download en afdrukfunctie.
 
 De website draait als statische bestanden op GitHub Pages. Er is geen backend, database, installatie of build nodig voor bezoekers. Alle antwoorden blijven in het geheugen van de geopende browsertab. Vernieuwen of sluiten wist de antwoorden. Alleen een bewuste download maakt een lokaal CSV-bestand aan.
 

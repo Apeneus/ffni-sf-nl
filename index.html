@@ -13,7 +13,16 @@
 <body>
   <a class="skip-link" href="#main">Naar de inhoud</a>
   <main id="main">
-    <section id="questionnaire" class="screen form-screen" aria-labelledby="form-title">
+    <section id="intro" class="screen intro-screen" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <h1 id="intro-title">FFNI-SF-NL</h1>
+        <p class="intro-description">Een vragenlijst over narcistische persoonlijkheidstrekken.</p>
+        <p class="intro-instruction">Je beantwoordt 60 uitspraken. Kies steeds het antwoord dat het beste bij je past. Na afloop zie je direct je scores.</p>
+      </div>
+      <div class="intro-actions"><button id="start" class="button primary" type="button">Start de vragenlijst</button></div>
+    </section>
+
+    <section id="questionnaire" class="screen form-screen" aria-labelledby="form-title" hidden>
       <div class="form-heading">
         <h1 id="form-title">FFNI-SF-NL</h1>
         <span id="step-label" tabindex="-1">Vraag 1 van 60</span>
@@ -30,7 +39,7 @@
     </section>
 
     <section id="results" class="screen result-screen" aria-labelledby="result-title" hidden>
-      <div class="result-heading"><h1 id="result-title" tabindex="-1">Jouw scores</h1><p>Beschrijvende scores, geen diagnose of normvergelijking.</p></div>
+      <div class="result-heading"><h1 id="result-title" tabindex="-1">Jouw scores</h1></div>
       <section class="score-section" aria-labelledby="factors-title"><h2 id="factors-title">Drie factoren</h2><div id="factor-scores" class="factor-scores"></div></section>
       <section class="score-section" aria-labelledby="composites-title"><h2 id="composites-title">Twee vormen van narcisme</h2><div id="composite-scores" class="composite-scores"></div></section>
       <details class="result-details" id="facet-details"><summary>Vijftien schalen</summary><div class="table-scroll"><table><caption>Vier uitspraken per schaal · mogelijk bereik 4–20</caption><thead><tr><th scope="col">Schaal</th><th scope="col">Score</th><th scope="col">Gemiddelde</th></tr></thead><tbody id="facet-scores"></tbody></table></div></details>

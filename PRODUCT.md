@@ -29,4 +29,4 @@ Manuscript `2026-12-01 FFNI-SF-NL Kort instrumenteel_v5.docx`, met 60 items, 15 
 Correcte en controleerbare berekeningen. Begrijpelijke en niet-veroordelende uitleg. Volledige controle over eigen antwoorden. Een rustige, met toetsenbord en op telefoon bruikbare invulervaring.
 
 ## Invulervaring
-De opdrachtgever wil mobile first en alleen de kernfunctie: direct de vragenlijst, één uitspraak per scherm, zonder introductie, over-sectie, privacysectie of andere omringende inhoud. Scores, antwoordaanpassing, CSV-download en afdrukken blijven beschikbaar.
+De opdrachtgever wil mobile first: één korte openingspagina met titel, beschrijving, instructie en startknop, gevolgd door één uitspraak per scherm. Geen menu, over-sectie, privacysectie of footer. Scores, antwoordaanpassing, CSV-download en afdrukken blijven beschikbaar. De zin over beschrijvende scores, diagnose en normvergelijking wordt op verzoek niet op de uitslag getoond.

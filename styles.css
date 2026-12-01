@@ -46,7 +46,20 @@ h1, h2, h3 { line-height: 1.3; }
   margin-inline: auto;
   padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
 }
-.form-screen { display: flex; flex-direction: column; min-height: 100svh; }
+.intro-screen, .form-screen { display: flex; flex-direction: column; min-height: 100svh; }
+.intro-copy { padding-block: 48px 32px; }
+.intro-copy h1 { font-size: clamp(32px, 8vw, 40px); font-weight: 600; }
+.intro-description { margin-top: 16px; font-size: 20px; }
+.intro-instruction { margin-top: 24px; color: var(--muted); }
+.intro-actions {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding-top: 16px;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  background: #fff;
+}
+.intro-actions .button { width: 100%; }
 .form-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .form-heading h1 { font-size: 18px; font-weight: 700; }
 #step-label { flex-shrink: 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -124,7 +137,6 @@ progress::-moz-progress-bar { background: var(--green); }
 
 .result-screen { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
 .result-heading h1 { font-size: 30px; font-weight: 600; }
-.result-heading p { max-width: 36rem; margin-top: 12px; color: var(--muted); }
 .score-section { margin-top: 36px; }
 .score-section h2 { font-size: 20px; margin-bottom: 8px; }
 .factor-row, .composite-row { padding-block: 20px; border-bottom: 1px solid var(--line); }
@@ -171,7 +183,7 @@ dialog p { margin-top: 12px; color: var(--muted); }
 
 @media (min-width: 640px) {
   .screen { padding-top: 40px; padding-inline: 32px; }
-  .form-actions { padding-bottom: 32px; }
+  .intro-actions, .form-actions { padding-bottom: 32px; }
   #questions { padding-top: 48px; }
   .result-heading h1 { font-size: 36px; }
   .dialog-actions { grid-template-columns: 1fr 1fr; }
@@ -179,7 +191,7 @@ dialog p { margin-top: 12px; color: var(--muted); }
 
 @media print {
   :root { color: #000; }
-  .skip-link, #questionnaire, .result-actions, .finish-actions, dialog { display: none !important; }
+  .skip-link, #intro, #questionnaire, .result-actions, .finish-actions, dialog { display: none !important; }
   .result-screen { width: 100%; max-width: none; padding: 0; }
   .result-heading h1 { font-size: 24pt; }
   .score-section { margin-top: 20pt; }
