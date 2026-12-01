@@ -27,3 +27,6 @@ Manuscript `2026-12-01 FFNI-SF-NL Kort instrumenteel_v5.docx`, met 60 items, 15 
 
 ## Product Principles
 Correcte en controleerbare berekeningen. Begrijpelijke en niet-veroordelende uitleg. Volledige controle over eigen antwoorden. Een rustige, met toetsenbord en op telefoon bruikbare invulervaring.
+
+## Invulervaring
+De opdrachtgever wil mobile first en alleen de kernfunctie: direct de vragenlijst, één uitspraak per scherm, zonder introductie, over-sectie, privacysectie of andere omringende inhoud. Scores, antwoordaanpassing, CSV-download en afdrukken blijven beschikbaar.

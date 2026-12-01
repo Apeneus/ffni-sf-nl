@@ -3,44 +3,39 @@ import { scoreResponses, resultToCsv, assertQuestionnaireIntegrity } from './sco
 
 assertQuestionnaireIntegrity();
 const $ = id => document.getElementById(id);
-const PAGE_SIZE = 5;
-const answers = Array(60).fill(null);
+const answers = Array(ITEMS.length).fill(null);
 let page = 0;
 let currentResult = null;
 const number = value => new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
 function showScreen(screen) {
-  ['intro', 'questionnaire', 'results'].forEach(id => { $(id).hidden = id !== screen; });
-  $('about').open = false;
+  ['questionnaire', 'results'].forEach(id => { $(id).hidden = id !== screen; });
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function updateProgress() {
   const count = answers.filter(Number.isInteger).length;
-  const start = page * PAGE_SIZE;
-  const pageCount = answers.slice(start, start + PAGE_SIZE).filter(Number.isInteger).length;
   $('progress').value = count;
-  $('progress').textContent = `${count} van 60`;
-  $('progress-label').textContent = `${count} van 60 beantwoord`;
-  $('page-status').textContent = `Stap ${page + 1} van 12 · ${pageCount} van 5 beantwoord`;
+  $('progress').textContent = `${count} van ${ITEMS.length}`;
+  $('progress').setAttribute('aria-valuetext', `${count} van ${ITEMS.length} beantwoord`);
 }
 
 function renderPage() {
-  const start = page * PAGE_SIZE;
-  $('step-label').textContent = `Uitspraken ${start + 1} tot en met ${start + PAGE_SIZE}`;
-  $('form-error').hidden = true;
+  const item = ITEMS[page];
+  $('step-label').textContent = `Vraag ${item.id} van ${ITEMS.length}`;
   $('previous').disabled = page === 0;
-  $('next').textContent = page === 11 ? 'Bekijk mijn scores' : 'Volgende uitspraken';
-  $('questions').innerHTML = ITEMS.slice(start, start + PAGE_SIZE).map(item => `
+  $('next').textContent = page === ITEMS.length - 1 ? 'Bekijk mijn scores' : 'Volgende';
+  $('back-to-results').hidden = currentResult === null;
+  $('questions').innerHTML = `
     <fieldset class="question" id="question-${item.id}">
-      <legend><span class="question-number" aria-hidden="true">${item.id}.</span><span><span class="sr-only">Uitspraak ${item.id}. </span>${escape(item.text)}</span></legend>
+      <legend>${escape(item.text)}</legend>
       <div class="choices">${RESPONSE_LABELS.map((label, index) => {
         const value = index + 1;
-        return `<label class="choice"><input type="radio" name="item-${item.id}" value="${value}" data-item="${item.id}" ${answers[item.id - 1] === value ? 'checked' : ''}><span class="choice-face"><span class="choice-value" aria-hidden="true">${value}</span><span>${escape(label)}</span></span></label>`;
+        return `<label class="choice"><input type="radio" name="item-${item.id}" value="${value}" data-item="${item.id}" ${answers[item.id - 1] === value ? 'checked' : ''}><span class="choice-face">${escape(label)}</span></label>`;
       }).join('')}</div>
-      <p class="item-error" id="item-error-${item.id}" hidden>Kies één antwoord voor deze uitspraak.</p>
-    </fieldset>`).join('');
+      <p class="item-error" id="item-error-${item.id}" role="alert" hidden>Kies een antwoord om verder te gaan.</p>
+    </fieldset>`;
   updateProgress();
 }
 
@@ -48,10 +43,9 @@ function openPage(nextPage) {
   page = nextPage;
   showScreen('questionnaire');
   renderPage();
-  $('form-title').focus({ preventScroll: true });
+  $('step-label').focus({ preventScroll: true });
 }
 
-$('start').addEventListener('click', () => openPage(page));
 $('questions').addEventListener('change', event => {
   const input = event.target;
   if (!(input instanceof HTMLInputElement) || !input.matches('input[data-item]')) return;
@@ -61,58 +55,58 @@ $('questions').addEventListener('change', event => {
   $(`question-${id}`).removeAttribute('aria-describedby');
   $(`item-error-${id}`).hidden = true;
   updateProgress();
-  if (answers.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).every(Number.isInteger)) $('form-error').hidden = true;
 });
 $('previous').addEventListener('click', () => { if (page > 0) openPage(page - 1); });
 $('response-form').addEventListener('submit', event => {
   event.preventDefault();
-  const missing = ITEMS.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).filter(item => !Number.isInteger(answers[item.id - 1]));
-  if (missing.length) {
-    $('form-error').textContent = `Beantwoord ${missing.length === 1 ? 'de laatste uitspraak' : `de ${missing.length} openstaande uitspraken`} op deze pagina om verder te gaan.`;
-    $('form-error').hidden = false;
-    missing.forEach(item => {
-      $(`question-${item.id}`).classList.add('is-invalid');
-      $(`question-${item.id}`).setAttribute('aria-describedby', `item-error-${item.id}`);
-      $(`item-error-${item.id}`).hidden = false;
-    });
-    document.querySelector(`[name="item-${missing[0].id}"]`).focus();
+  const item = ITEMS[page];
+  if (!Number.isInteger(answers[page])) {
+    $(`question-${item.id}`).classList.add('is-invalid');
+    $(`question-${item.id}`).setAttribute('aria-describedby', `item-error-${item.id}`);
+    $(`item-error-${item.id}`).hidden = false;
+    document.querySelector(`[name="item-${item.id}"]`).focus();
     return;
   }
-  if (page < 11) { openPage(page + 1); return; }
+  if (page < ITEMS.length - 1) { openPage(page + 1); return; }
   // This guard also catches missing responses if the page flow is changed later.
   const firstMissing = answers.findIndex(value => !Number.isInteger(value));
-  if (firstMissing !== -1) { openPage(Math.floor(firstMissing / PAGE_SIZE)); return; }
+  if (firstMissing !== -1) { openPage(firstMissing); return; }
+  openResults();
+});
+
+function openResults() {
   currentResult = scoreResponses(answers);
   renderResults(currentResult);
   showScreen('results');
   $('result-title').focus({ preventScroll: true });
-});
+}
 
 function scoreNumbers(score) {
   return `<div class="score-numbers"><div class="score-value">${score.sum}<span> / ${score.max}</span></div><div class="score-range">Mogelijk bereik ${score.min}–${score.max}</div></div>`;
 }
 function renderResults(result) {
   const factors = [
-    ['extraversie', 'Extraversie', 'Trekken rond erkenning, zichtbaarheid en invloed.'],
-    ['antagonisme', 'Antagonisme', 'Trekken rond eigen aanspraken en de omgang met anderen.'],
-    ['neuroticisme', 'Neuroticisme', 'Trekken rond schaamte en gevoeligheid voor het oordeel van anderen.'],
+    ['extraversie', 'Extraversie'],
+    ['antagonisme', 'Antagonisme'],
+    ['neuroticisme', 'Neuroticisme'],
   ];
-  $('factor-scores').innerHTML = factors.map(([id, name, description]) => {
+  $('factor-scores').innerHTML = factors.map(([id, name]) => {
     const score = result.composites[id];
-    return `<div class="factor-row"><div><h3>${name}</h3><p class="factor-description">${description}</p></div><div class="mean-display"><div class="mean-label"><span>Gemiddelde per uitspraak</span><strong>${number(score.mean)}</strong></div><div class="score-track" aria-hidden="true"><span class="score-marker" style="--position:${(score.mean - 1) / 4 * 100}%"></span></div><div class="track-ticks" aria-hidden="true"><span>1</span><span>5</span></div></div>${scoreNumbers(score)}</div>`;
+    return `<div class="factor-row"><div class="score-row-heading"><h3>${name}</h3>${scoreNumbers(score)}</div><div class="mean-display"><div class="mean-label"><span>Gemiddelde (1–5)</span><strong>${number(score.mean)}</strong></div><div class="score-track" aria-hidden="true"><span class="score-marker" style="--position:${(score.mean - 1) / 4 * 100}%"></span></div></div></div>`;
   }).join('');
   $('composite-scores').innerHTML = [
-    ['grandioos', 'Grandioos narcisme', 'Som van elf schalen, waaronder autoriteit, exhibitionisme en onverschilligheid.'],
-    ['kwetsbaar', 'Kwetsbaar narcisme', 'Som van wantrouwen, behoefte aan bewondering, reactieve woede en schaamte.'],
-  ].map(([id, title, description]) => `<div class="composite-row"><div><h3>${title}</h3><p>${description}</p></div>${scoreNumbers(result.composites[id])}</div>`).join('');
+    ['grandioos', 'Grandioos narcisme'],
+    ['kwetsbaar', 'Kwetsbaar narcisme'],
+  ].map(([id, title]) => `<div class="composite-row"><h3>${title}</h3>${scoreNumbers(result.composites[id])}</div>`).join('');
   $('facet-scores').innerHTML = SCALES.map(scale => {
     const score = result.scales[scale.id];
-    return `<tr><th scope="row">${escape(scale.name)}</th><td>${score.sum}</td><td>4–20</td><td>${number(score.mean)}</td></tr>`;
+    return `<tr><th scope="row">${escape(scale.name)}</th><td>${score.sum}</td><td>${number(score.mean)}</td></tr>`;
   }).join('');
   $('total-score').textContent = `Algemene score voor narcisme: ${result.total.sum}. Mogelijk bereik: 60–300. Gemiddelde per uitspraak: ${number(result.total.mean)}.`;
 }
 
 $('edit').addEventListener('click', () => openPage(0));
+$('back-to-results').addEventListener('click', openResults);
 $('download').addEventListener('click', () => {
   if (!currentResult) return;
   const blob = new Blob([resultToCsv(currentResult)], { type: 'text/csv;charset=utf-8' });
@@ -135,7 +129,7 @@ $('restart').addEventListener('click', () => $('reset-dialog').showModal());
 $('cancel-reset').addEventListener('click', () => $('reset-dialog').close());
 $('confirm-reset').addEventListener('click', () => {
   $('reset-dialog').close(); answers.fill(null); currentResult = null; page = 0;
-  $('facet-details').open = false;
-  showScreen('intro'); $('start').focus({ preventScroll: true });
+  document.querySelectorAll('#results details').forEach(detail => { detail.open = false; });
+  openPage(0);
 });
-document.querySelector('.quiet-link').addEventListener('click', () => { $('about').open = true; });
+renderPage();
